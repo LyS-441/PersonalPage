@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>兴趣博物馆</title>
+  <meta name="description" content="一个人的兴趣博物馆：收藏喜欢的书籍、电影与游戏。">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead__inner">
+      <a class="masthead__name" href="#home" data-bind="museum.name"></a>
+      <nav class="masthead__nav" aria-label="导览">
+        <a href="#home"><span class="roman">I</span>首页</a>
+        <a href="#gallery"><span class="roman">II</span>展厅</a>
+        <a href="#about"><span class="roman">III</span>关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="wrap">
+        <p class="eyebrow">常设展览 · 一个人的收藏</p>
+        <h1 class="hero__title" data-bind="museum.name"></h1>
+        <p class="hero__intro" data-bind="museum.intro"></p>
+        <div class="hero__quote">
+          <blockquote class="motto" data-bind="museum.motto"></blockquote>
+          <p class="signature">—— 馆长 <span data-bind="museum.curator"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="section__no">II</p>
+          <div>
+            <h2>收藏展厅</h2>
+            <p class="section__lede">展品按入藏顺序编号，可按类别检索。</p>
+          </div>
+        </header>
+
+        <section class="curator" id="curatorPanel" hidden aria-label="策展面板">
+          <div class="curator__grid">
+            <form id="exhibitForm" class="form">
+              <h3 class="curator__title" id="exhibitFormTitle">新增展品</h3>
+              <p class="field">
+                <label for="fieldCategory">类别</label>
+                <select id="fieldCategory" name="category"></select>
+              </p>
+              <p class="field">
+                <label for="fieldTitle">名称</label>
+                <input id="fieldTitle" name="title" type="text" required>
+              </p>
+              <p class="field">
+                <label for="fieldMeta">副题（作者 · 年份 / 导演 · 年份 / 开发商 · 年份）</label>
+                <input id="fieldMeta" name="meta" type="text">
+              </p>
+              <p class="field">
+                <label for="fieldCover">封面</label>
+                <select id="fieldCover" name="cover"></select>
+              </p>
+              <p class="field" id="customCoverField" hidden>
+                <label for="fieldCoverCustom">自定义封面路径（把图片放进 assets/covers/ 后填写）</label>
+                <input id="fieldCoverCustom" name="coverCustom" type="text" placeholder="assets/covers/my-cover.jpg">
+              </p>
+              <p class="field">
+                <label for="fieldNote">简短介绍</label>
+                <textarea id="fieldNote" name="note" rows="4"></textarea>
+              </p>
+              <p class="form__actions">
+                <button type="submit" class="btn btn--accent" id="exhibitSubmit">收入展厅</button>
+                <button type="button" class="btn" id="exhibitCancel" hidden>取消编辑</button>
+              </p>
+            </form>
+
+            <form id="textForm" class="form">
+              <h3 class="curator__title">馆藏文案</h3>
+              <p class="field">
+                <label for="fieldName">馆名</label>
+                <input id="fieldName" type="text" required>
+              </p>
+              <p class="field">
+                <label for="fieldCurator">馆长</label>
+                <input id="fieldCurator" type="text" required>
+              </p>
+              <p class="field">
+                <label for="fieldIntro">个人介绍</label>
+                <textarea id="fieldIntro" rows="3"></textarea>
+              </p>
+              <p class="field">
+                <label for="fieldMotto">兴趣寄语</label>
+                <input id="fieldMotto" type="text">
+              </p>
+              <p class="field">
+                <label for="fieldAbout">关于（每行一段）</label>
+                <textarea id="fieldAbout" rows="6"></textarea>
+              </p>
+              <p class="form__actions">
+                <button type="submit" class="btn btn--accent">更新文案</button>
+              </p>
+            </form>
+          </div>
+
+          <div class="curator__tools">
+            <p class="curator__hint">改动保存在当前浏览器里。想让访客也看到，请导出后覆盖仓库中的 <code>js/data.js</code>。</p>
+            <p class="form__actions">
+              <button type="button" class="btn" id="exportData">导出 data.js</button>
+              <button type="button" class="btn" id="clearSamples">清空示例展品</button>
+              <button type="button" class="btn" id="resetData">恢复默认</button>
+            </p>
+            <p class="curator__status" id="curatorStatus" role="status"></p>
+          </div>
+        </section>
+
+        <div class="filters" id="filters" role="toolbar" aria-label="按类别筛选展品"></div>
+        <ol class="catalog" id="catalog"></ol>
+        <p class="empty" id="emptyState" hidden>本展厅暂无展品。</p>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="section__no">III</p>
+          <div>
+            <h2>关于</h2>
+          </div>
+        </header>
+        <div class="about">
+          <div class="about__text" id="aboutText"></div>
+          <aside class="colophon" aria-label="馆藏概况">
+            <h3 class="colophon__title">馆藏概况</h3>
+            <dl class="stats" id="stats"></dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p><span data-bind="museum.name"></span> · 馆长 <span data-bind="museum.curator"></span> · <span id="footerYear"></span></p>
+      <p><button type="button" class="linkish" id="curateToggle" aria-expanded="false">进入策展模式</button></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="wrap noscript">本馆布展需要 JavaScript，请启用后重新打开页面。</p>
+  </noscript>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
